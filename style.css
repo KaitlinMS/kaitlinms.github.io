@@ -325,3 +325,4 @@ a.card:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .btn, .card, .hero-photo, .social { transition: none; }
 }
+.social-ffxiv:hover { background: var(--teal); color: #1F1A33; }
