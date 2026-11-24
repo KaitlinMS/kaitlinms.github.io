@@ -193,7 +193,6 @@ h1 span {
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 .social svg { width: 20px; height: 20px; flex: none; }
-.social-emoji { width: 20px; text-align: center; font-size: 1.05rem; line-height: 1; }
 .social:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
 .social:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--shadow); }
 .social:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
