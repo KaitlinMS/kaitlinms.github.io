@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaitlin Smith</title>
+  <meta name="description" content="Kaitlin Smith: production director, knitter, gamer. Home of the little apps I make.">
+  <meta property="og:title" content="Kaitlin Smith">
+  <meta property="og:description" content="Production director. Knitter. Gamer. Home of the little apps I make.">
+  <meta property="og:url" content="https://kaitlinms.com/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#FFF4E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17132B" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow">Player 1 has entered the chat</p>
+      <h1>Kaitlin <span>Smith</span></h1>
+      <ul class="classes" aria-label="About me">
+        <li class="chip chip-pink"><span aria-hidden="true">🎬</span> Production director</li>
+        <li class="chip chip-yellow"><span aria-hidden="true">🧶</span> Knitter</li>
+        <li class="chip chip-teal"><span aria-hidden="true">🎮</span> Gamer</li>
+      </ul>
+      <p class="intro">
+        By day I help ship video games. By night I make little apps for crafting,
+        planning and whatever else I'm tinkering with. Everything here is free to use.
+      </p>
+      <div class="actions">
+        <a class="btn btn-kofi" href="https://ko-fi.com/kaitlinms" target="_blank" rel="noopener">
+          <span aria-hidden="true">☕</span> Buy me a coffee
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/KaitlinMS" target="_blank" rel="noopener">
+          GitHub
+        </a>
+      </div>
+    </header>
+
+    <section class="apps" aria-labelledby="apps-title">
+      <div class="section-head">
+        <h2 id="apps-title">The workshop</h2>
+        <p>Little apps, free to use. New items unlocking soon.</p>
+      </div>
+
+      <div class="grid">
+        <!--
+          To add an app, copy this block and change the details:
+
+          <a class="card" href="/app-repo-name/">
+            <span class="card-icon" aria-hidden="true">🧵</span>
+            <h3>App name</h3>
+            <p>One line about what it does.</p>
+            <span class="card-cta">Open app →</span>
+          </a>
+        -->
+
+        <div class="card locked" aria-label="Coming soon">
+          <span class="card-icon" aria-hidden="true">🔒</span>
+          <h3>Coming soon</h3>
+          <p>Something crafty is on the needles.</p>
+        </div>
+        <div class="card locked" aria-hidden="true">
+          <span class="card-icon">?</span>
+          <h3>???</h3>
+          <p>Locked</p>
+        </div>
+        <div class="card locked" aria-hidden="true">
+          <span class="card-icon">?</span>
+          <h3>???</h3>
+          <p>Locked</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Made with yarn, JavaScript and too much coffee. © <span id="year">2026</span> Kaitlin Smith</p>
+    </footer>
+
+  </main>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
