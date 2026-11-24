@@ -168,6 +168,40 @@ h1 span {
 .btn-kofi  { background: var(--yellow); }
 .btn-ghost { background: var(--card); color: var(--ink); }
 
+/* Social links */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 12px;
+  border: 3px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--shadow);
+  color: var(--ink);
+  font-family: "Fredoka", system-ui, sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.social svg { width: 20px; height: 20px; flex: none; }
+.social:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
+.social:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--shadow); }
+.social:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+.social-ravelry:hover   { background: var(--pink);   color: #1F1A33; }
+.social-bluesky:hover   { background: var(--teal);   color: #1F1A33; }
+.social-instagram:hover { background: var(--yellow); color: #1F1A33; }
+.social-github:hover    { background: #A994FF;       color: #1F1A33; }
+.social-threadloop:hover { background: var(--pink);  color: #1F1A33; }
+
 /* Apps */
 .apps { margin-top: 80px; }
 
@@ -289,5 +323,5 @@ a.card:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn, .card, .hero-photo { transition: none; }
+  .btn, .card, .hero-photo, .social { transition: none; }
 }
