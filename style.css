@@ -223,6 +223,25 @@ a.card:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
 .card.locked:first-child .card-icon { background: var(--teal); }
 .card.locked:not(:first-child) { opacity: 0.6; }
 
+/* Ko-fi / support panel */
+.support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  margin-top: 32px;
+  padding: 22px 24px;
+  border: 3px dashed var(--line);
+  border-radius: 18px;
+  background: var(--locked);
+}
+.support p {
+  flex: 1 1 320px;
+  margin: 0;
+  color: var(--muted);
+}
+.support .btn { flex: 0 0 auto; }
+
 /* Footer */
 .foot {
   margin-top: 80px;
