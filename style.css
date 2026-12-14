@@ -332,12 +332,6 @@ a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-sha
   margin: 0;
   font-size: 1.25rem;
 }
-.bench h3 span {
-  color: var(--muted);
-  font-family: "Nunito", system-ui, sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
 /* Two knitted rows, pink over yellow */
 .knit {
   height: 22px;
@@ -393,6 +387,38 @@ a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-sha
   margin: 2px 0 0;
   color: var(--muted);
 }
+
+/* Stage labels: a dashed outline while it's still a sketch, solid teal once it's being tested */
+.stage {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 8px;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  vertical-align: 0.15em;
+}
+.stage-sketching { border-style: dashed; color: var(--ink); }
+.stage-testing   { background: var(--teal); color: #1F1A33; }
+
+.follow {
+  max-width: 60ch;
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+.follow a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+.follow a:hover { text-decoration-color: var(--teal); }
+.follow a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 
 /* Ko-fi / support panel */
 .support {
