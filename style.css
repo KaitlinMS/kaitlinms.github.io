@@ -34,7 +34,7 @@
     --line: #FFF4E6;
     --shadow: #7B5CFF; /* purple reads as depth on the dark plum background; black vanished */
     --focus: #FFC93C;  /* yellow, so the focus ring stands apart from the purple shadow */
-    --locked: #1D1836;
+    --locked: #2A2350; /* lifted so the Ko-fi panel reads as a panel, not just an outline */
   }
 }
 
@@ -187,7 +187,7 @@ h1 span {
 .intro {
   max-width: 34em;
   margin: 24px 0 0;
-  color: var(--muted);
+  color: var(--ink);
   font-size: 1.15rem;
 }
 
