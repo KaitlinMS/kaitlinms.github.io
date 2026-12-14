@@ -207,7 +207,16 @@ h1 span {
 .btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--shadow); }
 .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
-.btn-kofi { background: var(--yellow); }
+/* The one real ask on the page: bigger, with a pink shadow no other control uses */
+.btn-kofi {
+  padding: 14px 26px;
+  background: var(--yellow);
+  box-shadow: 6px 6px 0 var(--pink);
+  font-size: 1.2rem;
+}
+.btn-kofi:hover,
+.btn-kofi:focus-visible { box-shadow: 8px 8px 0 var(--pink); }
+.btn-kofi:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--pink); }
 
 /* Social links, in small labelled groups */
 .socials {
@@ -235,11 +244,11 @@ h1 span {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px 8px 12px;
-  border: 3px solid var(--line);
+  padding: 9px 17px 9px 13px; /* one px more than before, so the thinner border keeps the same tap size */
+  border: 2px solid var(--line);
   border-radius: 999px;
   background: var(--card);
-  box-shadow: 4px 4px 0 var(--shadow);
+  box-shadow: 3px 3px 0 var(--shadow);
   color: var(--ink);
   font-family: "Fredoka", system-ui, sans-serif;
   font-weight: 600;
@@ -248,8 +257,8 @@ h1 span {
 }
 .social svg { width: 20px; height: 20px; flex: none; }
 .social:hover,
-.social:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
-.social:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--shadow); }
+.social:focus-visible { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--shadow); }
+.social:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--shadow); }
 .social:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 /* Keyboard focus gets the same colour fill as hover */
 .social-ravelry:is(:hover, :focus-visible)    { background: var(--pink);   color: #1F1A33; }
