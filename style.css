@@ -97,8 +97,7 @@ h1, h2, h3, .btn, .chip, .eyebrow {
       "eyebrow photo"
       "name    photo"
       "chips   chips"
-      "intro   intro"
-      "socials socials";
+      "intro   intro";
     align-items: end;
     gap: 0 16px;
   }
@@ -108,7 +107,6 @@ h1, h2, h3, .btn, .chip, .eyebrow {
   .hero h1 span { display: block; }
   .classes  { grid-area: chips; }
   .intro    { grid-area: intro; }
-  .socials  { grid-area: socials; }
   .hero-photo {
     align-self: center;
     margin-top: 0;
@@ -275,6 +273,9 @@ h1 span {
 
 /* Apps */
 .apps { margin-top: 80px; }
+.elsewhere { margin-top: 72px; }
+.elsewhere .section-head p { max-width: 60ch; }
+.elsewhere .socials { margin-top: 24px; }
 
 .section-head h2 {
   margin: 0;
@@ -418,21 +419,6 @@ a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-sha
 .stage-sketching { border-style: dashed; color: var(--ink); }
 .stage-testing   { background: var(--teal); color: #1F1A33; }
 
-.follow {
-  max-width: 60ch;
-  margin: 8px 0 0;
-  color: var(--muted);
-}
-.follow a {
-  color: var(--ink);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--pink);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 3px;
-}
-.follow a:hover { text-decoration-color: var(--teal); }
-.follow a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 
 /* Ko-fi / support panel */
 .support {
@@ -482,22 +468,16 @@ a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-sha
 @media (max-width: 520px) {
   .wrap { padding: 40px 16px 32px; }
   .apps { margin-top: 56px; }
+  .elsewhere { margin-top: 56px; }
 
-  /* Slimmer hero so the workshop shows sooner: chips fit one row, link
-     groups lose their visible labels (screen readers still hear them) */
+  /* Slimmer hero so the workshop shows sooner: chips fit one row */
   .classes { gap: 8px; margin-top: 22px; }
   .chip { padding: 4px 11px 4px 23px; font-size: 0.9rem; }
   .chip::before { left: 7px; }
   .intro { margin-top: 18px; font-size: 1.05rem; }
-  .socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-  .social-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
+  /* Link key: each label sits above its pair instead of beside it */
+  .socials { grid-template-columns: 1fr; row-gap: 8px; }
+  .social-group + .social-group .social-label { margin-top: 10px; }
   .btn,
   .support .btn { flex: 1 1 100%; justify-content: center; }
 }
