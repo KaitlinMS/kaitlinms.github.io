@@ -178,6 +178,10 @@ h1 span {
   border-radius: 50%;
   background: var(--bg);
 }
+/* In dark mode the punched hole shows a dim, tinted page instead of a solid black dot */
+@media (prefers-color-scheme: dark) {
+  .chip::before { background: color-mix(in srgb, var(--bg) 55%, transparent); }
+}
 .chip-pink   { background: var(--pink); }
 .chip-yellow { background: var(--yellow); }
 .chip-teal   { background: var(--teal); }
@@ -308,33 +312,24 @@ h1 span {
 a.card:hover { transform: translate(-3px, -3px) rotate(-0.5deg); box-shadow: 9px 9px 0 var(--pink); }
 a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-shadow: 9px 9px 0 var(--pink); outline: 3px solid var(--focus); outline-offset: 3px; }
 
-.card-icon {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  background: var(--yellow);
-  color: #1F1A33;
-  font-family: "Fredoka", system-ui, sans-serif;
-  font-size: 1.6rem;
-  font-weight: 700;
-}
-
 .card h3 {
-  margin: 14px 0 4px;
+  margin: 12px 0 4px;
   font-size: 1.35rem;
 }
 .card p {
   margin: 0;
   color: var(--muted);
 }
+/* Ink with a pink underline: purple text fell just short of AA on the card colours */
 .card-cta {
   display: inline-block;
   margin-top: 14px;
+  color: var(--ink);
   font-weight: 700;
-  color: var(--purple);
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
 }
 
 /* Apps not ready yet: a plain list, no card chrome, nothing that looks pressable */

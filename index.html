@@ -47,11 +47,12 @@
 
       <!--
         When an app ships, add a grid of live cards here (above the bench)
-        and remove that app from the bench list:
+        and remove that app from the bench list. Reuse the app's icon from
+        its bench entry (the same <svg class="bench-mark"> markup):
 
         <div class="grid">
           <a class="card" href="/app-repo-name/">
-            <span class="card-icon" aria-hidden="true">🧵</span>
+            <svg class="bench-mark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">(the app's bench icon paths)</svg>
             <h3>App name</h3>
             <p>One line about what it does.</p>
             <span class="card-cta">Open app →</span>
@@ -89,13 +90,13 @@
 
       <!--
         Ko-fi panel, hidden until the first app ships. Uncomment to bring it back.
+        (The "free to use" sentence now lives in the Follow along section.)
 
       <div class="support">
         <p>
-          Everything I put here will be free to use&nbsp;- no accounts, no subscriptions. I make these
-          in my spare time, assisted by AI, when I realize a little tool would make my life a bit
-          easier. If you'd like to cheer me on, a coffee is always
-          appreciated&nbsp;❤️
+          I make these in my spare time, assisted by AI, when I realize a little tool would make
+          my life a bit easier. If you'd like to cheer me on, a coffee is always
+          appreciated&nbsp;<span aria-hidden="true">❤️</span>
         </p>
         <a class="btn btn-kofi" href="https://ko-fi.com/kaitlinms" target="_blank" rel="noopener">
           <span aria-hidden="true">☕</span> Buy me a coffee
