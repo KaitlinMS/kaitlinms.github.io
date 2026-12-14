@@ -9,6 +9,7 @@
   --teal: #2EC4B6;
   --purple: #7B5CFF;
   --shadow: #1F1A33;
+  --focus: #7B5CFF;
   --locked: #F3E6D4;
 
   /* Knit "V" stitch shapes. Used as masks, so their colour comes from background-color. */
@@ -23,7 +24,8 @@
     --muted: #B9B0D0;
     --card: #231D40;
     --line: #FFF4E6;
-    --shadow: #000000;
+    --shadow: #7B5CFF; /* purple reads as depth on the dark plum background; black vanished */
+    --focus: #FFC93C;  /* yellow, so the focus ring stands apart from the purple shadow */
     --locked: #1D1836;
   }
 }
@@ -181,7 +183,7 @@ h1 span {
 .btn:hover,
 .btn:focus-visible { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--shadow); }
 .btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--shadow); }
-.btn:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 .btn-kofi  { background: var(--yellow); }
 .btn-ghost { background: var(--card); color: var(--ink); }
@@ -214,7 +216,7 @@ h1 span {
 .social:hover,
 .social:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
 .social:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--shadow); }
-.social:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+.social:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 /* Keyboard focus gets the same colour fill as hover */
 .social-ravelry:is(:hover, :focus-visible)    { background: var(--pink);   color: #1F1A33; }
 .social-threadloop:is(:hover, :focus-visible) { background: var(--pink);   color: #1F1A33; }
@@ -255,7 +257,7 @@ h1 span {
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 a.card:hover { transform: translate(-3px, -3px) rotate(-0.5deg); box-shadow: 9px 9px 0 var(--pink); }
-a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-shadow: 9px 9px 0 var(--pink); outline: 3px solid var(--purple); outline-offset: 3px; }
+a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-shadow: 9px 9px 0 var(--pink); outline: 3px solid var(--focus); outline-offset: 3px; }
 
 .card-icon {
   display: grid;
