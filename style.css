@@ -482,6 +482,13 @@ a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-sha
   .support .btn { flex: 1 1 100%; justify-content: center; }
 }
 
+/* Small phones (iPhone mini/SE): a touch tighter so the three chips still share one row */
+@media (max-width: 389px) {
+  .classes { gap: 6px; }
+  .chip { padding: 4px 9px 4px 21px; font-size: 0.84rem; }
+  .chip::before { left: 6px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn, .card, .social { transition: none; }
 }
