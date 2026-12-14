@@ -79,12 +79,33 @@ h1, h2, h3, .btn, .chip, .eyebrow {
 }
 .hero-photo:hover { transform: rotate(0deg) scale(1.02); }
 
+/* Phones: the photo sits beside the eyebrow and a two-line name, so it no longer floats alone */
 @media (max-width: 760px) {
   .hero {
-    grid-template-columns: 1fr;
-    grid-template-areas: "photo" "text";
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "eyebrow photo"
+      "name    photo"
+      "chips   chips"
+      "intro   intro"
+      "socials socials";
+    align-items: end;
+    gap: 0 16px;
   }
-  .hero-photo { width: 150px; height: 150px; border-radius: 22px; box-shadow: 6px 6px 0 var(--teal); }
+  .hero-text { display: contents; }
+  .eyebrow  { grid-area: eyebrow; justify-self: start; }
+  .hero h1  { grid-area: name; font-size: clamp(3rem, 14vw, 4.5rem); }
+  .hero h1 span { display: block; }
+  .classes  { grid-area: chips; }
+  .intro    { grid-area: intro; }
+  .socials  { grid-area: socials; }
+  .hero-photo {
+    align-self: center;
+    width: clamp(96px, 30vw, 150px);
+    height: clamp(96px, 30vw, 150px);
+    border-radius: 22px;
+    box-shadow: 6px 6px 0 var(--teal);
+  }
 }
 
 .eyebrow {
@@ -188,12 +209,25 @@ h1 span {
 .btn-kofi  { background: var(--yellow); }
 .btn-ghost { background: var(--card); color: var(--ink); }
 
-/* Social links */
+/* Social links, in small labelled groups */
 .socials {
   display: flex;
   flex-wrap: wrap;
+  gap: 18px 32px;
+  margin-top: 28px;
+}
+.social-label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-family: "Fredoka", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.social-group ul {
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
-  margin: 28px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -408,7 +442,8 @@ a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-sha
 @media (max-width: 520px) {
   .wrap { padding: 40px 16px 32px; }
   .apps { margin-top: 56px; }
-  .btn { flex: 1 1 auto; justify-content: center; }
+  .btn,
+  .support .btn { flex: 1 1 100%; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
