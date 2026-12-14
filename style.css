@@ -42,6 +42,8 @@
 
 html { -webkit-text-size-adjust: 100%; }
 
+p { text-wrap: pretty; } /* no single word stranded on a paragraph's last line */
+
 body {
   margin: 0;
   background-color: var(--bg);
@@ -477,6 +479,22 @@ a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-sha
 @media (max-width: 520px) {
   .wrap { padding: 40px 16px 32px; }
   .apps { margin-top: 56px; }
+
+  /* Slimmer hero so the workshop shows sooner: chips fit one row, link
+     groups lose their visible labels (screen readers still hear them) */
+  .classes { gap: 8px; margin-top: 22px; }
+  .chip { padding: 4px 11px 4px 23px; font-size: 0.9rem; }
+  .chip::before { left: 7px; }
+  .intro { margin-top: 18px; font-size: 1.05rem; }
+  .socials { gap: 12px; margin-top: 22px; }
+  .social-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .btn,
   .support .btn { flex: 1 1 100%; justify-content: center; }
 }
