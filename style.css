@@ -267,6 +267,7 @@ h1 span {
 .social-bluesky:is(:hover, :focus-visible),
 .social-instagram:is(:hover, :focus-visible)  { background: var(--pink);   color: #1F1A33; } /* say hi */
 .social-ffxiv:is(:hover, :focus-visible),
+.social-mobygames:is(:hover, :focus-visible),
 .social-github:is(:hover, :focus-visible)     { background: var(--teal);   color: #1F1A33; } /* games and code, like the Gamer tag */
 
 /* Apps */
