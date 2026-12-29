@@ -270,8 +270,18 @@ h1 span {
 .social-mobygames:is(:hover, :focus-visible),
 .social-github:is(:hover, :focus-visible)     { background: var(--teal);   color: #1F1A33; } /* games and code, like the Gamer tag */
 
+/* Knitted hearts and controllers. One tile is 28 stitches by 14 rows, two colours per row;
+   "round" fits whole repeats, so a motif is never cut off at the edge */
+.colourwork {
+  height: 78px;
+  margin-top: 56px;
+  border-radius: 6px;
+  background: url("colourwork.svg") 0 0 / 168px 100% round;
+}
+@media (max-width: 760px) { .colourwork { margin-top: 40px; } }
+
 /* Apps */
-.apps { margin-top: 80px; }
+.apps { margin-top: 48px; }
 .elsewhere { margin-top: 72px; }
 .elsewhere .section-head p { max-width: 60ch; }
 .elsewhere .socials { margin-top: 24px; }
