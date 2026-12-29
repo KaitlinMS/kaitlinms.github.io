@@ -370,7 +370,7 @@ a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-sha
 .bench-list li {
   position: relative;
   display: grid;
-  grid-template-columns: 36px 1fr;
+  grid-template-columns: 36px 1fr 240px;
   gap: 16px;
   align-items: start;
   padding: 16px 0;
@@ -396,6 +396,41 @@ a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-sha
   max-width: 60ch;
   margin: 2px 0 0;
   color: var(--muted);
+}
+
+.bench-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.bench-links a {
+  padding: 6px 0; /* taller tap area */
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+.bench-links a:hover { text-decoration-thickness: 5px; }
+.bench-links a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+/* App pictures: beside the text on wide screens, under it on phones */
+.bench-shot { margin: 0 0 0 16px; }
+.bench-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+}
+.bench-shot figcaption {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+@media (max-width: 640px) {
+  .bench-list li { grid-template-columns: 36px 1fr; }
+  .bench-shot { grid-column: 2; max-width: 320px; margin-left: 0; }
 }
 
 /* Ko-fi / support panel */
