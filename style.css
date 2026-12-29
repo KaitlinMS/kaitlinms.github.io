@@ -1,9 +1,7 @@
 /* Fonts are self-hosted (Latin subset), so the page makes no requests to Google */
-@font-face { font-family: "Fredoka"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/fredoka-500.woff2") format("woff2"); }
 @font-face { font-family: "Fredoka"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/fredoka-600.woff2") format("woff2"); }
 @font-face { font-family: "Fredoka"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/fredoka-700.woff2") format("woff2"); }
 @font-face { font-family: "Nunito"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/nunito-400.woff2") format("woff2"); }
-@font-face { font-family: "Nunito"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/nunito-600.woff2") format("woff2"); }
 @font-face { font-family: "Nunito"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/nunito-700.woff2") format("woff2"); }
 
 :root {
@@ -47,7 +45,7 @@ p { text-wrap: pretty; } /* no single word stranded on a paragraph's last line *
 body {
   margin: 0;
   background-color: var(--bg);
-  background-image: radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 1.5px, transparent 1.5px);
   background-size: 22px 22px;
   color: var(--ink);
   font-family: "Nunito", system-ui, sans-serif;
@@ -92,7 +90,7 @@ h1, h2, h3, .btn, .chip, .eyebrow {
 /* Phones: the photo sits beside the eyebrow and a two-line name, so it no longer floats alone */
 @media (max-width: 760px) {
   .hero {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "eyebrow photo"
       "name    photo"
@@ -103,7 +101,7 @@ h1, h2, h3, .btn, .chip, .eyebrow {
   }
   .hero-text { display: contents; }
   .eyebrow  { grid-area: eyebrow; justify-self: start; }
-  .hero h1  { grid-area: name; font-size: clamp(3rem, 14vw, 4.5rem); }
+  .hero h1  { grid-area: name; font-size: min(max(3rem, 14vw), 4.5rem, 15vw); } /* the 15vw cap keeps it on screen at large text sizes */
   .hero h1 span { display: block; }
   .classes  { grid-area: chips; }
   .intro    { grid-area: intro; }
@@ -145,7 +143,7 @@ h1 span {
 }
 
 @media (prefers-color-scheme: dark) {
-  h1 span { color: #A994FF; }
+  h1 span { color: #A994FF; text-shadow: 4px 4px 0 #5A3BE0; } /* yellow muddied the lavender */
 }
 
 .classes {
@@ -157,13 +155,13 @@ h1 span {
   list-style: none;
 }
 
-/* Yarn tags: a punched hole on the left, no shadow (they aren't buttons) */
+/* Yarn tags: a punched hole on the left, soft tints and a thin edge so they don't read as buttons */
 .chip {
   position: relative;
   padding: 6px 14px 6px 26px;
-  border: 2px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
   border-radius: 5px 14px 14px 5px;
-  color: #1F1A33;
+  color: var(--ink);
   font-weight: 600;
 }
 .chip::before {
@@ -174,17 +172,13 @@ h1 span {
   width: 9px;
   height: 9px;
   margin-top: -4.5px;
-  border: 2px solid #1F1A33;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
   border-radius: 50%;
   background: var(--bg);
 }
-/* In dark mode the punched hole shows a dim, tinted page instead of a solid black dot */
-@media (prefers-color-scheme: dark) {
-  .chip::before { background: color-mix(in srgb, var(--bg) 55%, transparent); }
-}
-.chip-pink   { background: var(--pink); }
-.chip-yellow { background: var(--yellow); }
-.chip-teal   { background: var(--teal); }
+.chip-pink { background: color-mix(in srgb, var(--pink) 40%, var(--bg)); }
+.chip-yellow { background: color-mix(in srgb, var(--yellow) 40%, var(--bg)); }
+.chip-teal { background: color-mix(in srgb, var(--teal) 40%, var(--bg)); }
 
 .intro {
   max-width: 34em;
@@ -268,12 +262,12 @@ h1 span {
 .social:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--shadow); }
 .social:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 /* Keyboard focus gets the same colour fill as hover */
-.social-ravelry:is(:hover, :focus-visible)    { background: var(--pink);   color: #1F1A33; }
-.social-threadloop:is(:hover, :focus-visible) { background: var(--pink);   color: #1F1A33; }
-.social-bluesky:is(:hover, :focus-visible)    { background: var(--teal);   color: #1F1A33; }
-.social-instagram:is(:hover, :focus-visible)  { background: var(--yellow); color: #1F1A33; }
-.social-ffxiv:is(:hover, :focus-visible)      { background: var(--teal);   color: #1F1A33; }
-.social-github:is(:hover, :focus-visible)     { background: #A994FF;       color: #1F1A33; }
+.social-ravelry:is(:hover, :focus-visible),
+.social-threadloop:is(:hover, :focus-visible) { background: var(--yellow); color: #1F1A33; } /* crafts, like the Knitter tag */
+.social-bluesky:is(:hover, :focus-visible),
+.social-instagram:is(:hover, :focus-visible)  { background: var(--pink);   color: #1F1A33; } /* say hi */
+.social-ffxiv:is(:hover, :focus-visible),
+.social-github:is(:hover, :focus-visible)     { background: var(--teal);   color: #1F1A33; } /* games and code, like the Gamer tag */
 
 /* Apps */
 .apps { margin-top: 80px; }
@@ -387,7 +381,7 @@ a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-sha
 .accent-teal   { stroke: var(--teal); }
 .accent-yellow { stroke: var(--yellow); }
 .bench-name {
-  display: block;
+  margin: 0;
   font-family: "Fredoka", system-ui, sans-serif;
   font-size: 1.15rem;
   font-weight: 600;
@@ -403,16 +397,19 @@ a.card:focus-visible { transform: translate(-3px, -3px) rotate(-0.5deg); box-sha
   flex-wrap: wrap;
   gap: 0 20px;
 }
-.bench-links a {
-  padding: 6px 0; /* taller tap area */
+.bench-links a { padding: 6px 0; } /* taller tap area */
+.bench-links a,
+.elsewhere .section-head a {
   color: var(--ink);
   font-weight: 700;
   text-decoration-color: var(--pink);
   text-decoration-thickness: 3px;
   text-underline-offset: 3px;
 }
-.bench-links a:hover { text-decoration-thickness: 5px; }
-.bench-links a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.bench-links a:hover,
+.elsewhere .section-head a:hover { text-decoration-thickness: 5px; }
+.bench-links a:focus-visible,
+.elsewhere .section-head a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 
 /* App pictures: beside the text on wide screens, under it on phones */
 .bench-shot { margin: 0 0 0 16px; }
